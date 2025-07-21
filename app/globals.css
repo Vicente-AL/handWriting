@@ -1,8 +1,12 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: 'Hindi_Font';
+  src: url(../public/fonts/Hindi_Type.ttf);
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -30,7 +34,6 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
@@ -41,6 +44,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --handwriting-font: var(--handwriting-font);
 }
 
 :root {
@@ -52,8 +56,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
+  --primary-foreground: #333;
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
@@ -76,6 +79,13 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --ink-color: #000f55;
+  --elevation-background: #f3f3f3;
+  --field-borders: #e0e0e0;
+  --handwriting-font: 'Homemade Apple',
+    cursive;
+  --label-color:#333;
+  --font-family-primary: 'Roboto', Arial;
 }
 
 .dark {
@@ -86,8 +96,7 @@
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
+  --primary-foreground: #eee;
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
@@ -110,13 +119,102 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --elevation-background: #1d1d1d;
+  --field-borders: #222;
+  --handwriting-font: 'Homemade Apple',
+      cursive;
+  --label-color: #aaa;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/50 transition-all ease-in-out duration-300;
   }
   body {
     @apply bg-background text-foreground;
   }
+    input[type='file']::-webkit-file-upload-button {
+      display: none;
+    }
+  
+    input[type='file']::file-selector-button {
+      display: none;
+    }
+    .bg-custom-gradient {
+      background-image: linear-gradient(#999 0.05em, transparent 0.1em);
+      background-size: 100% 1.5em;
+    }
+
+    .paper-page {
+      height: calc(11.7 * 410px / 8.3);
+      border: 1px solid var(--elevation-background);
+      font-family: "Homemade Apple", cursive;
+      color: var(--ink-color);
+    }
+
+    main {
+      font-family: var(--font-family-primary);
+      color: var(--primary-foreground);
+    }
+
+    fieldset {
+      border: 1px solid var(--field-borders);
+    }
+    select {
+      background: url('/images/dropdown.svg') no-repeat;
+      background-position: calc(100% - 14px) center;
+    }
+    select,
+    input {
+      color: var(--font-color-primary);
+    }
+
+    option {
+      color: #333;
+    }
+
+    input[type='file']::before {
+      content: 'Choose File ';
+      display: inline-block;
+      background-color: var(--background-primary);
+      white-space: nowrap;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+
+    img {
+      filter: none !important
+    }
+
+    input {
+      padding: 11px 13px;
+      border-radius: 4px;
+      border: 1px solid var(--field-borders);
+      color: var(--primary-foreground);
+      background-color: transparent;
+      box-sizing: border-box;
+      display: block;
+    }
+
+    input[type='number']::-webkit-outer-spin-button,
+    input[type='number']::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type='number'] {
+      -moz-appearance: textfield !important;
+      -webkit-appearance: none;
+      width: 100%;
+    }
+
+    label {
+      color: var(--label-color);
+      font-size: 0.75rem;
+    }
+    .switch-toggle {
+      background-color: var(--elevation-background);
+    }
+
 }
